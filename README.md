@@ -1,12 +1,12 @@
 # 妈！你怎么回来了 · 千禧年暑假
 
-**[▶ 进入客厅，在线试玩](https://jos-a.github.io/mom-is-home-millennium-play/)**　·　第一人称 3D 小游戏　·　中文配音　·　电脑和触屏均可玩
+**[▶ 进入客厅，在线试玩](https://movom.cfd/)**　·　第一人称 3D 小游戏　·　中文配音　·　电脑和触屏均可玩
 
 千禧年前后的一个暑假，风扇吱呀吱呀地转，茶几上摊着暑假作业。小满刚拆开一袋辣条，电视里的动画片正播到最精彩的地方。
 
 楼道里响起了脚步声。是隔壁阿姨，还是妈妈？
 
-[![第一天「再看五分钟」实机画面。电视播放着动画，茶几上放着作业、西瓜、遥控器和零食。点击进入游戏。](screenshots/living-room.jpg)](https://jos-a.github.io/mom-is-home-millennium-play/)
+[![第一天「再看五分钟」实机画面。电视播放着动画，茶几上放着作业、西瓜、遥控器和零食。点击进入游戏。](screenshots/living-room.jpg)](https://movom.cfd/)
 
 ## 再看五分钟，就五分钟
 
@@ -73,4 +73,4 @@
 
 </details>
 
-[回到千禧年的客厅 →](https://jos-a.github.io/mom-is-home-millennium-play/)
+[回到千禧年的客厅 →](https://movom.cfd/)
