@@ -1,0 +1,145 @@
+<!doctype html><html class="loading" lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>妈！你怎么回来了 · 那年暑假</title><meta name="description" content="回到 2008 年的暑假，趁妈妈回家前看动画、藏零食、赶作业。打开就能玩。">
+<meta property="og:image" content="https://jos-a.github.io/mom-is-home-2008-play/cover.jpg">
+<link rel="preload" href="./cover.jpg" as="image">
+<link rel="preload" href="./game.js" as="script">
+<style>
+#title{background-image:url(./cover.jpg)}
+.loading #menu nav,.loading #tools,#touch{display:none}
+#load{width:min(76vw,260px);padding:14px 18px;border-radius:12px;border:1px solid #ffecb555;background:#102e29eb;font-size:14px}
+#load span{float:right;font:700 14px monospace;color:#ffe294}
+#load i{display:block;background:#fff3;border-radius:4px;height:5px;overflow:hidden;margin-top:12px}
+#load b{display:block;height:100%;width:0;background:#ffd05b;transition:width .16s}
+#load button{display:block;margin-top:12px;width:100%}
+@media(pointer:coarse){
+#hud:not([hidden]) #cross:not([hidden])~#touch{display:block}
+#touch>*{position:fixed;pointer-events:auto;touch-action:none;-webkit-touch-callout:none;box-shadow:none;font-size:14px}
+#pad,#touch button{border-radius:50%;border:1px solid #fff8;background:#102d29a8;color:#fff7e1;display:grid;place-items:center}
+#pad{bottom:7%;left:max(5%,env(safe-area-inset-left));width:clamp(88px,25vh,136px);aspect-ratio:1;background:radial-gradient(circle,#ffffff30,#0f241e7a);border-width:2px}
+#pad i{width:44%;height:44%;background:#fff2cdad;border:2px solid #fffb;border-radius:50%;box-shadow:0 2px 5px #0004;pointer-events:none}
+#touch button{width:54px;height:54px;padding:0;right:max(5%,env(safe-area-inset-right));bottom:7%;font-weight:700}
+#touch #use{background:#ffda7bec;color:#39250f;width:64px;height:64px}
+#touch #jump{margin-right:76px}
+#touch #alt{margin-bottom:76px}
+#touch #stop{top:4%;width:38px;height:38px}
+#notice,#guide,#subtitle{white-space:normal;max-width:50vw;text-align:center;font-size:13px}
+#tip{font-size:12px}
+#tasks{font-size:11px}
+@media(orientation:portrait){#touch #stop{top:2%}#pad{width:94px}#clock{top:10%}#notice,#guide,#subtitle{bottom:26%;max-width:87vw}#subtitle{bottom:19%}}
+@media(max-height:375px){#menu{font-size:12px}#menu h1{font-size:7vh}#menu nav{gap:4px}#tasks{font-size:10px}}
+}
+</style>
+
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:manipulation}body{margin:0;overflow:hidden;background:#1b302b;color:#fffae7;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-weight:650}button{color:inherit;font:inherit;cursor:pointer;letter-spacing:.04em;background:#22453ff2;border:1px solid #fff3;border-radius:12px;padding:.75em 1.25em;transition:transform .14s,background .14s;box-shadow:0 4px 0 #0c252698}button:hover{transform:translateY(-2px);background:#346052}button:active{transform:translateY(2px)}button:disabled{opacity:.48;cursor:default;transform:none}button.gold{background:#ffd05b;color:#402511;border-color:#fff3ac;box-shadow:0 5px 0 #a94a20}button.gold:hover{background:#ffe586}button.flat{box-shadow:none;background:none;color:inherit;border:1px solid currentColor}
+#world,#title,#hud,#layer,#vignette{position:absolute;inset:0;width:100%;height:100%}#world{touch-action:none;display:block}#title{background-size:cover;background-position:center;isolation:isolate}#title:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#081e1ae6,#112b2544 40%,transparent 66%),linear-gradient(transparent 70%,#0e171557);z-index:-1}
+#menu{position:absolute;left:6.4%;top:48%;transform:translateY(-50%);font-size:clamp(14px,min(1.5vw,2.35vh),25px)}
+.tag{font:800 .77em monospace;letter-spacing:.23em;color:#ffdb87;display:flex;align-items:center;gap:12px}.tag:before{content:"";width:2.8em;height:3px;background:currentColor}
+h1{margin:.32em 0 .55em;font-size:clamp(38px,min(5.35vw,9.7vh),105px);letter-spacing:-.055em;line-height:1.15;font-family:"STSong","Songti SC",serif;font-weight:1000;transform:rotate(-5deg) skew(-6deg);text-shadow:.04em .055em #9d361c,.07em .09em #351e1e; -webkit-text-stroke:.035em currentColor}
+h1 em{display:block;color:#ffd05b;font-size:1.7em;font-style:normal;letter-spacing:-.1em}#menu nav{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:17em;max-width:88vw}nav .gold{grid-column:1/3;display:flex;justify-content:space-between;font-size:1.21em}#foot{position:absolute;left:6.5%;bottom:4%;font-size:12px;color:#ffeaba;letter-spacing:.15em}
+#tools{position:absolute;right:2.4%;top:3.5%;display:flex;gap:8px;z-index:4}#tools button{border-radius:50px;font-size:14px;box-shadow:none;padding:.65em .95em;background:#102726c4}
+#vignette{pointer-events:none;box-shadow:inset 0 0 10vw #31130046}#hud{pointer-events:none;font-size:clamp(13px,1.1vw,19px);text-shadow:0 1px 3px #25191399}#hud button{pointer-events:auto}
+#tasks{position:absolute;top:3.5%;left:2.4%;padding:1em 1.3em;border:1px solid #fff4;border-radius:14px;background:#112d28e8;min-width:15em;line-height:1.82}#tasks b{color:#ffdc82}#tasks .item{display:flex;justify-content:space-between;gap:1.2em} .ok{color:#92edb6}.bad{color:#ffca9f}#clock{position:absolute;left:50%;top:4%;transform:translateX(-50%);text-align:center;padding:.55em 1.35em;border-radius:14px;background:#1a312bcf;min-width:11em}#clock strong{font:bold 2.15em ui-monospace,monospace;display:block}#clock.alert{background:#9f3421ed;animation:pulse .6s infinite alternate}@keyframes pulse{to{box-shadow:0 0 0 6px #ff52103d}}
+#notice{position:absolute;left:50%;bottom:19%;transform:translateX(-50%);color:#fff;max-width:90%;font-size:1.25em;text-align:center;white-space:pre-line;background:#211d18cc;border-radius:10px;padding:.5em 1em}#notice:empty{display:none}
+kbd{color:#ffd978;margin-right:.45em;font:bold 1.02em monospace}
+
+#layer{display:grid;place-items:center;background:#0d1b1a99;backdrop-filter:blur(5px);z-index:5;overflow:auto;padding:14px}
+article{background:#fff1ce;color:#34291b;width:min(92vw,500px);border-radius:6px 22px 9px 18px;padding:clamp(20px,4vh,40px);box-shadow:0 12px 60px #0006, inset 0 0 42px #dba85830;border:4px double #d5b782}
+article small{color:#aa492c;letter-spacing:.13em;font-weight:900}h2{font:900 clamp(25px,4vh,38px) "Songti SC",serif;margin:.35em 0}p{line-height:1.75;font-weight:520;font-size:clamp(14px,2vh,18px);white-space:pre-line}article b{color:#9d401f}article footer{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}article button{color:white;flex:auto;font-size:15px}
+[hidden]{display:none!important}@media(max-width:740px),(max-height:520px){#menu{font-size:13px}#tasks{font-size:11px;min-width:11em;line-height:1.55;padding:.55em .8em}#tools button{font-size:12px}#foot{display:none}#clock{font-size:11px;min-width:9em}#notice{font-size:14px;bottom:23%}article{padding:18px}article footer{margin-top:10px}#menu nav{gap:.55em}}
+@media(orientation:portrait){#title{background-position:72% center}#title:before{background:linear-gradient(0deg,#10251cf7,transparent 85%)}#menu{top:auto;bottom:11%;transform:none}h1{font-size:10vw}#clock{left:auto;right:3%;top:12%;transform:none}#notice{width:max-content}}
+#subtitle{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);border-radius:9px;font-size:clamp(16px,2.25vw,36px);padding:.32em .86em;background:#0d191ce3;white-space:nowrap;pointer-events:none}#subtitle:empty{display:none}
+#notice{font-size:1.04em;bottom:15%}#tools button{background:#142724e3}#menu nav{gap:.61em}#menu nav button:not(.gold){padding:.58em .92em}
+@media(max-width:860px){#notice{bottom:17%}}
+@media(max-height:470px){#menu nav{gap:6px}#menu nav button{padding:.4em .7em}h1{font-size:min(8vh,6vw)}#menu nav button:not(.gold){padding:.37em .52em}}
+@media(orientation:portrait){#notice{bottom:22%}}
+
+#tasks{font-size:.95em}#notice{max-width:75vw}
+
+
+
+#notice{width:max-content}
+#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:6px;height:6px;background:white;border-radius:50%;box-shadow:0 0 0 1px #0007,0 0 5px #000a}
+#cross.ready{background:#ffe49b;box-shadow:0 0 0 2px #31230c99}
+#cross.ready:after{content:'';position:absolute;inset:-7px;border-radius:50%;border:1.7px solid #ffdc77;box-shadow:0 1px 2px #0008}
+#tip,#guide{position:absolute;left:50%;top:calc(50% + 23px);transform:translateX(-50%);font-size:clamp(13px,1.08vw,19px);color:#fff7e3;background:#112522ed;white-space:nowrap;padding:.5em .83em;border:1px solid #ffeaad55;box-shadow:0 4px 15px #14090023;border-radius:9px}
+#tip:empty,#guide:empty{display:none}
+#tip kbd{display:inline-block;background:#ffda7c;color:#382107;padding:.15em .42em;border-radius:5px;text-shadow:none;margin-right:.32em;font-size:1.02em}
+#tip small{font-size:.92em;border-left:1px solid #fff4;color:#ffdc89;padding-left:.8em;margin-left:.8em}
+#guide{top:auto;bottom:4.4%;border-radius:22px;color:#ffe5a1}
+#notice{bottom:12%;font-size:clamp(14px,1.12vw,21px)}
+#world{cursor:none}
+body:has(#hud:not([hidden])):has(#cross:not([hidden])) #tools{display:none}
+#danger{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,rgba(175,8,0,.09) 62%,rgba(205,18,3,.54) 88%,rgba(201,12,4,.9) 110%);box-shadow:inset 0 0 6vw #fd270c70}
+#ache{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#63894221 69%,#39532194 100%);box-shadow:inset 0 0 8vw #87953750}.acheText{border-top:1px solid #ffffff44;color:#dcffa0;padding-top:.35em;margin-top:.35em;font-weight:750}
+</style>
+<input id="tape" hidden type="file" accept="video/*"><canvas id="world"></canvas><div id="vignette"></div>
+<div id="hud" hidden><div id="ache"></div><div id="danger"></div><div id="tasks"></div><div id="clock"></div><div id="notice"></div><div id="cross" hidden></div><div id="guide"></div><button type="button" id="tip"></button><div id="touch"><div id="pad"><i></i></div><button id="use" data-key="f">互动</button><button id="jump" data-key=" ">跳跃</button><button id="alt" hidden></button><button id="stop" aria-label="暂停" data-key="Escape">Ⅱ</button></div></div>
+<div id="title"><div id="menu"><div class="tag">那 年 暑 假　 /　 2008</div><h1><em>妈！</em>你怎么回来了</h1><div id="load" role="status"><span>0%</span>正在布置客厅…<i><b></b></i></div><nav><button class="gold" id="play">开始游戏 <span>▶</span></button><button id="roam" style="grid-column:1/3">自由逛家　·　无倒计时</button><button id="levels">选关本</button><button id="detect">妈妈模式</button><button id="how">怎么玩</button><button id="demo">演示模式</button></nav></div><div id="foot">夏日存档　✳　八月的第一个星期一</div></div>
+<div id="tools"><button id="settings">设置</button><button id="sound">声音 开</button><button id="full">全屏</button><button id="pause" hidden>暂停</button></div>
+<div id="layer" hidden><article></article></div><div id="subtitle"></div>
+<script>
+const assets={cover:'./cover.jpg',fan:'./fan.mp4'};
+(async()=>{
+ const q=s=>document.querySelector(s), parts={"bump": [0, 169709, "image/jpeg"], "cherry": [169709, 119184, "image/jpeg"], "grain": [288893, 114300, "image/jpeg"], "oak": [403193, 237605, "image/jpeg"], "outside": [640798, 290845, "image/jpeg"], "plaster": [931643, 286234, "image/jpeg"], "poster08": [1217877, 258710, "image/jpeg"], "walnut": [1476587, 195535, "image/jpeg"], "spicy": [1672122, 741212, "image/png"], "sweets": [2413334, 1493081, "image/png"], "plant": [3906415, 2647204, "model/gltf-binary"], "school": [6553619, 2188128, "model/gltf-binary"], "mama": [8741747, 6344912, "model/gltf-binary"], "pot": [15086659, 1677540, "model/gltf-binary"], "kid": [16764199, 273068, "audio/mpeg"], "mother": [17037267, 347372, "audio/mpeg"], "cry": [17384639, 65246, "audio/mpeg"], "stomach": [17449885, 97011, "audio/mpeg"]};
+ const total=Object.values(parts).reduce((n,row)=>n+row[1],0);
+ const meter=q('#load b'), label=q('#load span');
+ try{
+   const res=await fetch('./summer.bin');
+   if(!res.ok)throw Error(res.status);
+   const reader=res.body.getReader(), data=new Uint8Array(total);
+   let n=0;
+   for(;;){
+     const {value,done}=await reader.read();if(done)break;
+     data.set(value,n); n+=value.length;
+     label.textContent=meter.style.width=Math.floor(n*99/total)+'%';
+   }
+   if(n!==total)throw Error('资源包不完整');
+   await Promise.all(Object.entries(parts).map(([k,[offset,size,mime]])=>new Promise((ok,fail)=>{
+     const f=new FileReader(); f.onload=()=>{assets[k]=f.result;ok()}; f.onerror=fail;
+     f.readAsDataURL(new Blob([data.subarray(offset,offset+size)],{type:mime}));
+   })));
+   await new Promise((ok,fail)=>{
+     const s=document.createElement('script');s.src='./game.js';s.onload=ok;s.onerror=fail;document.body.append(s)
+   });
+   if(!q('#play').onclick)throw Error('游戏加载失败');
+   q('#load').remove(); document.documentElement.classList.remove('loading');
+ }catch(e){
+   console.error(e);
+   q('#load').innerHTML='客厅加载失败，请检查网络。<button class="gold" onclick="location.reload()">重新加载</button>';
+   return
+ }
+ if(!matchMedia('(pointer:coarse)').matches)return;
+ const key=(k,on)=>window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{key:k,code:k===' '?'Space':k==='Escape'?k:'Key'+k.toUpperCase(),cancelable:true}));
+ const pad=q('#pad'),stick=q('#pad i'),held=new Set();
+ let id=null;
+ function move(e){
+   if(e.pointerId!==id)return;
+   const b=pad.getBoundingClientRect(),x=2*(e.clientX-b.left)/b.width-1,y=2*(e.clientY-b.top)/b.height-1,r=Math.hypot(x,y);
+   const scale=b.width*.29/Math.max(1,r);
+   stick.style.transform='translate('+x*scale+'px,'+y*scale+'px)';
+   for(const [k,v] of Object.entries({w:-y,s:y,a:-x,d:x})){
+     const on=v>Math.max(.19,r*.38);
+     if(held.has(k)!==on){if(on)held.add(k);else held.delete(k);key(k,on)}
+   }
+ }
+ function reset(){
+   id=null;stick.style.transform='';for(const k of held)key(k,false);held.clear();
+ }
+ pad.onpointerdown=e=>{if(id!==null)return;id=e.pointerId;pad.setPointerCapture(id);move(e)};
+ pad.onpointermove=move;
+ pad.onlostpointercapture=pad.onpointerup=pad.onpointercancel=e=>{if(e.pointerId===id)reset()};
+ addEventListener('blur',reset);
+ for(const button of q('#touch').querySelectorAll('button'))button.onpointerdown=e=>{
+   e.preventDefault();const k=button.dataset.key;key(k,true);key(k,false)
+ };
+ const alt=q('#alt');
+ new MutationObserver(()=>{
+   const extra=q('#tip small')?.textContent||'';
+   alt.hidden=!extra;alt.textContent=extra.slice(2);alt.dataset.key=extra[0]?.toLowerCase()||'';
+ }).observe(q('#tip'),{childList:true});
+ new MutationObserver(()=>{
+   const n=q('#notice');if(n.textContent.startsWith('WASD'))n.textContent='左手移动，右手滑动转头，瞄准后点互动';
+ }).observe(q('#notice'),{childList:true});
+ q('#foot').textContent='建议横屏　·　左手移动，右手滑动转头';
+})();
+</script></html>
