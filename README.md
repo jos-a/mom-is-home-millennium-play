@@ -1,12 +1,12 @@
-# 妈！你怎么回来了
+# 妈！你怎么回来了 · 千禧年暑假
 
-**[▶ 进入客厅，在线试玩](https://jos-a.github.io/mom-is-home-2008-play/)**　·　第一人称 3D 小游戏　·　中文配音　·　电脑和触屏均可玩
+**[▶ 进入客厅，在线试玩](https://jos-a.github.io/mom-is-home-millennium-play/)**　·　第一人称 3D 小游戏　·　中文配音　·　电脑和触屏均可玩
 
-2008 年的暑假，风扇吱呀吱呀地转，茶几上摊着暑假作业。小满刚拆开一袋辣条，电视里的动画片正播到最精彩的地方。
+千禧年前后的一个暑假，风扇吱呀吱呀地转，茶几上摊着暑假作业。小满刚拆开一袋辣条，电视里的动画片正播到最精彩的地方。
 
 楼道里响起了脚步声。是隔壁阿姨，还是妈妈？
 
-[![第一天「再看五分钟」实机画面。电视播放着动画，茶几上放着作业、西瓜、遥控器和零食。点击进入游戏。](screenshots/living-room.jpg)](https://jos-a.github.io/mom-is-home-2008-play/)
+[![第一天「再看五分钟」实机画面。电视播放着动画，茶几上放着作业、西瓜、遥控器和零食。点击进入游戏。](screenshots/living-room.jpg)](https://jos-a.github.io/mom-is-home-millennium-play/)
 
 ## 再看五分钟，就五分钟
 
@@ -14,9 +14,9 @@
 
 **第一天只要做好两件事。** 攒够 **35 点快乐**，再绕过茶几走近电视，用屏幕中央的白点对准电视，看到提示后按 **F** 关机。接下来，听听门外的动静。
 
-| 拿起遥控器，换个台 | 这袋臭干子，吃掉还是藏好？ |
+| 拿起遥控器，换个台 | 这袋唐僧肉，吃掉还是藏好？ |
 | :---: | :---: |
-| ![小满拿着遥控器，长虹电视正在播放《铁扇公主》](screenshots/remote.jpg) | ![手里拿着一袋飞旺臭干子，准星对着茶几旁的书包](screenshots/snacks.jpg) |
+| ![小满拿着遥控器，长虹电视正在播放《铁扇公主》](screenshots/remote.jpg) | ![手里拿着一袋张奇龙唐僧肉，准星对着茶几旁的书包](screenshots/snacks.jpg) |
 | **用牡丹暖瓶倒杯水** | **「我回来啦！」** |
 | ![红色暖瓶往蓝边搪瓷杯里倒水](screenshots/thermos.jpg) | ![妈妈推开客厅门，电视还开着](screenshots/homecoming.jpg) |
 
@@ -73,4 +73,4 @@
 
 </details>
 
-[回到 2008 年的客厅 →](https://jos-a.github.io/mom-is-home-2008-play/)
+[回到千禧年的客厅 →](https://jos-a.github.io/mom-is-home-millennium-play/)
