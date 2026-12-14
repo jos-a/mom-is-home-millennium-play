@@ -1,7 +1,7 @@
 <!doctype html><html class="loading" lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>妈！你怎么回来了 · 那年暑假</title><meta name="description" content="回到 2008 年的暑假，趁妈妈回家前看动画、藏零食、赶作业。打开就能玩。">
 <meta property="og:image" content="https://jos-a.github.io/mom-is-home-2008-play/cover.jpg">
 <link rel="preload" href="./cover.jpg" as="image">
-<link rel="preload" href="./game.js?v=c1901fd75ff8" as="script">
+<link rel="preload" href="./game.js?v=6e62cfc0d854" as="script">
 <style>
 #title{background-image:url(./cover.jpg)}
 .loading #menu nav,.loading #tools,#touch{display:none}
@@ -104,7 +104,7 @@ const assets={cover:'./cover.jpg',fan:'./fan.mp4'};
      f.readAsDataURL(new Blob([data.subarray(offset,offset+size)],{type:mime}));
    })));
    await new Promise((ok,fail)=>{
-     const s=document.createElement('script');s.src='./game.js?v=c1901fd75ff8';s.onload=ok;s.onerror=fail;document.body.append(s)
+     const s=document.createElement('script');s.src='./game.js?v=6e62cfc0d854';s.onload=ok;s.onerror=fail;document.body.append(s)
    });
    if(!q('#play').onclick)throw Error('游戏加载失败');
    q('#load').remove(); document.documentElement.classList.remove('loading');
