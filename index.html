@@ -8,7 +8,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>妈！你怎么回来了 · 千禧年暑假</title><meta name="description" content="回到千禧年的暑假，趁妈妈回家前看动画、藏零食、赶作业。打开就能玩。">
 <meta property="og:image" content="https://movom.cfd/cover.jpg">
 <link rel="preload" href="./cover.jpg" as="image">
-<link rel="preload" href="./game.js?v=bf6ee0614d7e" as="script">
+<link rel="preload" href="./game.js?v=c4c86d91a568" as="script">
 <style>
 #title{background-image:url(./cover.jpg)}
 .loading #menu nav,.loading #tools{display:none}
@@ -104,8 +104,6 @@ article.withControls{width:min(94vw,560px)}
 .touch #tasks{font-size:11px}
 @media(orientation:portrait){#touch #stop{top:2%}#pad{width:94px}.touch #clock{top:10%}.touch #notice,.touch #guide,.touch #subtitle{bottom:29%;max-width:87vw}.touch #guide{bottom:24%}.touch #subtitle{bottom:19%}}
 @media(max-height:375px){.touch #menu{font-size:12px}.touch #menu h1{font-size:7vh}.touch #menu nav{gap:4px}.touch #tasks{font-size:10px}}
-.lessonPlan{margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:4px;background:#f8dfa3a6;border-radius:9px;padding:9px 13px;color:#543420;font-size:15px;font-weight:800}
-.lessonPlan i{font:900 21px/1 sans-serif;color:#aa4c2e}
 #coach{position:absolute;left:2.4%;top:3.5%;font-size:clamp(14px,1.04vw,19px);border-radius:14px;background:#102e2af2;border:1px solid #ffe49d66;padding:.9em 1.15em 1em;width:19.2em;box-shadow:0 4px 15px #10150a2b}
 #coach header{display:flex;justify-content:space-between;color:#ffdb80;font-size:.91em;align-items:center}
 #joyScore{font-variant-numeric:tabular-nums}
@@ -121,30 +119,30 @@ article.withControls{width:min(94vw,560px)}
 .tvReady #tip,.touch .tvReady #touch #use{box-shadow:0 0 0 3px #ffd45c,0 0 22px #ffce5cb0}
 @media(max-width:1000px),(max-height:550px){#coach{font-size:12px;width:18.8em;padding:.75em .95em}.learning #clock{font-size:12px}}
 @media(max-width:760px){#coach{font-size:11px;width:18em}.learning #clock{font-size:11px;min-width:auto;padding:.55em 1em}}
-@media(max-width:610px){.learning #clock{right:3%;left:auto;transform:none;top:3.5%}.touch .learning #clock{right:calc(5% + 47px)}#coach{width:min(49vw,18em)}}
-@media(max-width:460px){.lessonPlan{font-size:12px;padding:8px 6px}.lessonPlan i{font-size:16px}.touch .learning #clock{top:10%;right:3%;max-width:38vw}#coach{width:52vw}}
-@media(max-height:420px){.lessonPlan{margin:5px 0;padding:5px 10px;font-size:13px}}
+@media(max-width:610px){#coach{width:min(49vw,18em)}}
+@media(max-width:460px){#coach{width:52vw}}
 @media(prefers-reduced-motion:reduce){#tvMarker:after{animation:none}}
-#menu #tutorial{color:#ffe094;background:#193d35;border:1px solid #ffdc80;box-shadow:0 3px #0f241d}
-#menu #tutorial:hover{background:#315849}
-#menu #tutorial,#menu #roam{padding-inline:.35em}
+#menu #demo{grid-column:1/3}
 #spotlight{position:absolute;transform:translate(-50%,-50%);border:3px solid #ffda69;border-radius:10px;box-shadow:0 0 0 180vmax #0514109e,0 0 22px 5px #ffb629b0;pointer-events:none}
 .practice #cross{width:10px;height:10px;box-shadow:0 0 0 2px #15281f,0 0 0 9px #fffbda44}
 .practice #cross.ready{background:#ffe16e;box-shadow:0 0 0 2px #193e2a,0 0 0 11px #ffc23380}
-.practice #touch #jump,.practice #pad,.practice .track{display:none}
-.practice #touch #use{width:54px;height:54px;background:#122b29df;color:white}
+.practice #touch button:not(#stop),.practice #pad,.practice .track{display:none}
 .practice #stepTitle{margin-top:.25em}
-#skipHint{display:none}
-.practice #skipHint{display:block;position:absolute;top:5%;right:3%;color:#fff6d6;padding:.5em .9em;border:1px solid #fff5;border-radius:20px;background:#152b25cb}
-.touch #skipHint{display:none}
+#skipTutorial{position:absolute;right:3%;top:4%;border:1px solid #ffe091;background:#142e29f2;border-radius:24px;color:#ffe09a;font-size:14px;min-height:42px;padding:.45em 1em;box-shadow:0 2px 8px #141e2044}
+#skipTutorial kbd{display:inline-block;margin-right:.65em;border-radius:5px;background:#ffdb80;color:#37241c;padding:.18em .48em;font:bold 14px system-ui;box-shadow:0 2px 0 #bf8a42}
+.touch #skipTutorial{right:calc(max(5%,env(safe-area-inset-right)) + 48px);min-height:40px;font-size:13px}
+.touch #skipTutorial kbd{display:none}
 .learning #coach{left:50%;top:auto;bottom:5%;transform:translateX(-50%);width:min(88vw,390px);font-size:clamp(15px,1.85vh,21px);text-align:center;border:1px solid #ebc074;background:#102f29f7;border-radius:16px;box-shadow:0 8px 30px #0b1b1759}
 .learning #stepTitle{font-size:1.37em}
 .learning #stepHelp{font-size:1.05em;font-weight:700}
 .learning.tvReady #coach{border-color:#ffd456;box-shadow:0 0 0 3px #ffd45690}
-.learning #notice,.learning #guide{top:4%;left:3%;transform:none;bottom:auto;max-width:42vw;text-align:left;white-space:normal}
+.learning #notice,.learning #guide{top:4%;left:3%;transform:none;bottom:auto;max-width:34vw;text-align:left;white-space:normal}
 .learning:has(#notice:not(:empty)) #guide{display:none}
-.learning #clock{right:3%;top:4%;left:auto;transform:none}
-.touch .learning #clock{right:calc(5% + 48px)}
+.learning #clock{left:50%;top:4%;right:auto;transform:translateX(-50%)}
+@media(max-width:500px){
+ .learning #clock{top:calc(4% + 48px);right:3%;left:auto;transform:none}
+ .learning #notice,.learning #guide{max-width:44vw}
+}
 @media(max-height:560px){
  .learning #coach{font-size:13px;bottom:3.5%;width:min(340px,62vw);padding:.65em 1.05em}
  .learning #coach .track{margin:.36em 0;height:4px}
@@ -159,7 +157,7 @@ article.withControls{width:min(94vw,560px)}
 @media(orientation:portrait){
  .touch .learning #coach{bottom:max(175px,26%);width:91vw;padding:.65em .9em;font-size:14px}
  .touch .learning.practice #coach{bottom:18%}
- .touch .learning #clock{top:11%;right:3%;max-width:38vw}
+ .touch .learning #clock{top:calc(4% + 48px);left:auto;transform:none;right:3%;max-width:38vw}
  .touch .learning #tip{top:calc(50% - 56px)}
 }
 @media(orientation:portrait) and (max-height:670px){
@@ -173,7 +171,7 @@ article.withControls{width:min(94vw,560px)}
 <body>
 <input id="tape" hidden type="file" accept="video/*"><canvas id="world"></canvas><div id="vignette"></div>
 <div id="hud" hidden><div id="ache"></div><div id="danger"></div><div id="tasks"></div>
-<div id="spotlight" hidden></div><div id="skipHint">按 F 跳过练习</div>
+<div id="spotlight" hidden></div><button id="skipTutorial" type="button" hidden><kbd>K</kbd>跳过教程</button>
 <div id="tvMarker" hidden></div>
 <section id="coach" hidden aria-label="第一天引导">
   <header><span id="stepNumber"></span><span id="joyScore"></span></header>
@@ -191,7 +189,7 @@ article.withControls{width:min(94vw,560px)}
   <button id="nextTV" data-key="e" hidden>下台</button>
   <button id="stop" aria-label="暂停" data-key="pause">Ⅱ</button>
 </div></div>
-<div id="title"><div id="menu"><div class="tag">千 禧 年　 /　 暑 假</div><h1><em>妈！</em>你怎么回来了</h1><div id="load" role="status"><span>0%</span>正在布置客厅…<i><b></b></i></div><nav><button class="gold" id="play">开始游戏 <span>▶</span></button><button id="tutorial">新手引导</button><button id="roam">自由逛家</button><button id="levels">选关本</button><button id="detect">妈妈模式</button><button id="how">怎么玩</button><button id="demo">演示模式</button></nav></div><div id="foot">夏日存档　✳　八月的第一个星期一</div></div>
+<div id="title"><div id="menu"><div class="tag">千 禧 年　 /　 暑 假</div><h1><em>妈！</em>你怎么回来了</h1><div id="load" role="status"><span>0%</span>正在布置客厅…<i><b></b></i></div><nav><button class="gold" id="play">开始游戏 <span>▶</span></button><button id="roam">自由逛家</button><button id="levels">选关本</button><button id="detect">妈妈模式</button><button id="how">怎么玩</button><button id="demo">演示模式</button></nav></div><div id="foot">夏日存档　✳　八月的第一个星期一</div></div>
 <div id="tools"><button id="settings">设置</button><button id="sound">声音 开</button><button id="full">全屏</button><button id="pause" hidden>暂停</button></div>
 <div id="layer" hidden><article></article></div><div id="subtitle"></div>
 <script>
@@ -216,7 +214,7 @@ const assets={cover:'./cover.jpg',fan:'./fan.mp4'};
      f.readAsDataURL(new Blob([data.subarray(offset,offset+size)],{type:mime}));
    })));
    await new Promise((ok,fail)=>{
-     const s=document.createElement('script');s.src='./game.js?v=bf6ee0614d7e';s.onload=ok;s.onerror=fail;document.body.append(s)
+     const s=document.createElement('script');s.src='./game.js?v=c4c86d91a568';s.onload=ok;s.onerror=fail;document.body.append(s)
    });
    if(!q('#play').onclick)throw Error('游戏加载失败');
    q('#load').remove(); document.documentElement.classList.remove('loading');
