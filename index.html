@@ -8,7 +8,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>妈！你怎么回来了 · 千禧年暑假</title><meta name="description" content="回到千禧年的暑假，趁妈妈回家前看动画、藏零食、赶作业。打开就能玩。">
 <meta property="og:image" content="https://movom.cfd/cover.jpg">
 <link rel="preload" href="./cover.jpg" as="image">
-<link rel="preload" href="./game.js?v=c009ebc7176f" as="script">
+<link rel="preload" href="./game.js?v=bf6ee0614d7e" as="script">
 <style>
 #title{background-image:url(./cover.jpg)}
 .loading #menu nav,.loading #tools{display:none}
@@ -125,11 +125,55 @@ article.withControls{width:min(94vw,560px)}
 @media(max-width:460px){.lessonPlan{font-size:12px;padding:8px 6px}.lessonPlan i{font-size:16px}.touch .learning #clock{top:10%;right:3%;max-width:38vw}#coach{width:52vw}}
 @media(max-height:420px){.lessonPlan{margin:5px 0;padding:5px 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){#tvMarker:after{animation:none}}
+#menu #tutorial{color:#ffe094;background:#193d35;border:1px solid #ffdc80;box-shadow:0 3px #0f241d}
+#menu #tutorial:hover{background:#315849}
+#menu #tutorial,#menu #roam{padding-inline:.35em}
+#spotlight{position:absolute;transform:translate(-50%,-50%);border:3px solid #ffda69;border-radius:10px;box-shadow:0 0 0 180vmax #0514109e,0 0 22px 5px #ffb629b0;pointer-events:none}
+.practice #cross{width:10px;height:10px;box-shadow:0 0 0 2px #15281f,0 0 0 9px #fffbda44}
+.practice #cross.ready{background:#ffe16e;box-shadow:0 0 0 2px #193e2a,0 0 0 11px #ffc23380}
+.practice #touch #jump,.practice #pad,.practice .track{display:none}
+.practice #touch #use{width:54px;height:54px;background:#122b29df;color:white}
+.practice #stepTitle{margin-top:.25em}
+#skipHint{display:none}
+.practice #skipHint{display:block;position:absolute;top:5%;right:3%;color:#fff6d6;padding:.5em .9em;border:1px solid #fff5;border-radius:20px;background:#152b25cb}
+.touch #skipHint{display:none}
+.learning #coach{left:50%;top:auto;bottom:5%;transform:translateX(-50%);width:min(88vw,390px);font-size:clamp(15px,1.85vh,21px);text-align:center;border:1px solid #ebc074;background:#102f29f7;border-radius:16px;box-shadow:0 8px 30px #0b1b1759}
+.learning #stepTitle{font-size:1.37em}
+.learning #stepHelp{font-size:1.05em;font-weight:700}
+.learning.tvReady #coach{border-color:#ffd456;box-shadow:0 0 0 3px #ffd45690}
+.learning #notice,.learning #guide{top:4%;left:3%;transform:none;bottom:auto;max-width:42vw;text-align:left;white-space:normal}
+.learning:has(#notice:not(:empty)) #guide{display:none}
+.learning #clock{right:3%;top:4%;left:auto;transform:none}
+.touch .learning #clock{right:calc(5% + 48px)}
+@media(max-height:560px){
+ .learning #coach{font-size:13px;bottom:3.5%;width:min(340px,62vw);padding:.65em 1.05em}
+ .learning #coach .track{margin:.36em 0;height:4px}
+ .learning #stepTitle{font-size:1.28em}
+ .learning #stepHelp{margin-top:.1em}
+ .learning #tip{top:calc(50% - 54px)}
+ .touch .learning #coach{width:min(340px,54vw)}
+}
+@media(max-width:740px) and (orientation:landscape){
+ .touch .learning #coach{width:48vw;left:46%;font-size:12px}
+}
+@media(orientation:portrait){
+ .touch .learning #coach{bottom:max(175px,26%);width:91vw;padding:.65em .9em;font-size:14px}
+ .touch .learning.practice #coach{bottom:18%}
+ .touch .learning #clock{top:11%;right:3%;max-width:38vw}
+ .touch .learning #tip{top:calc(50% - 56px)}
+}
+@media(orientation:portrait) and (max-height:670px){
+ .touch .learning #coach{bottom:24px;left:50%;width:94vw;font-size:12px;padding:.5em}
+ .touch .learning #touch button:not(#stop){bottom:123px}
+ .touch .learning #pad:not(.active){bottom:123px}
+ .touch .learning #coach .track{margin:.3em 0}
+}
 </style>
 </head>
 <body>
 <input id="tape" hidden type="file" accept="video/*"><canvas id="world"></canvas><div id="vignette"></div>
 <div id="hud" hidden><div id="ache"></div><div id="danger"></div><div id="tasks"></div>
+<div id="spotlight" hidden></div><div id="skipHint">按 F 跳过练习</div>
 <div id="tvMarker" hidden></div>
 <section id="coach" hidden aria-label="第一天引导">
   <header><span id="stepNumber"></span><span id="joyScore"></span></header>
@@ -147,7 +191,7 @@ article.withControls{width:min(94vw,560px)}
   <button id="nextTV" data-key="e" hidden>下台</button>
   <button id="stop" aria-label="暂停" data-key="pause">Ⅱ</button>
 </div></div>
-<div id="title"><div id="menu"><div class="tag">千 禧 年　 /　 暑 假</div><h1><em>妈！</em>你怎么回来了</h1><div id="load" role="status"><span>0%</span>正在布置客厅…<i><b></b></i></div><nav><button class="gold" id="play">开始游戏 <span>▶</span></button><button id="roam" style="grid-column:1/3">自由逛家　·　无倒计时</button><button id="levels">选关本</button><button id="detect">妈妈模式</button><button id="how">怎么玩</button><button id="demo">演示模式</button></nav></div><div id="foot">夏日存档　✳　八月的第一个星期一</div></div>
+<div id="title"><div id="menu"><div class="tag">千 禧 年　 /　 暑 假</div><h1><em>妈！</em>你怎么回来了</h1><div id="load" role="status"><span>0%</span>正在布置客厅…<i><b></b></i></div><nav><button class="gold" id="play">开始游戏 <span>▶</span></button><button id="tutorial">新手引导</button><button id="roam">自由逛家</button><button id="levels">选关本</button><button id="detect">妈妈模式</button><button id="how">怎么玩</button><button id="demo">演示模式</button></nav></div><div id="foot">夏日存档　✳　八月的第一个星期一</div></div>
 <div id="tools"><button id="settings">设置</button><button id="sound">声音 开</button><button id="full">全屏</button><button id="pause" hidden>暂停</button></div>
 <div id="layer" hidden><article></article></div><div id="subtitle"></div>
 <script>
@@ -172,7 +216,7 @@ const assets={cover:'./cover.jpg',fan:'./fan.mp4'};
      f.readAsDataURL(new Blob([data.subarray(offset,offset+size)],{type:mime}));
    })));
    await new Promise((ok,fail)=>{
-     const s=document.createElement('script');s.src='./game.js?v=c009ebc7176f';s.onload=ok;s.onerror=fail;document.body.append(s)
+     const s=document.createElement('script');s.src='./game.js?v=bf6ee0614d7e';s.onload=ok;s.onerror=fail;document.body.append(s)
    });
    if(!q('#play').onclick)throw Error('游戏加载失败');
    q('#load').remove(); document.documentElement.classList.remove('loading');
