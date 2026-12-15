@@ -75,4 +75,13 @@
 
 </details>
 
+<details>
+<summary>如何更新在线试玩版</summary>
+
+把改动推送或合并到本仓库的 `main` 分支后，Cloudflare Pages 会自动运行 [build.sh](build.sh)。构建成功后，[正式网址](https://movom.cfd/) 和 [备用入口](https://movom-millennium.pages.dev/) 会一起更新。
+
+本地运行 `sh build.sh` 可以检查发布文件，输出目录为 `dist/`。如果游戏新增了独立资源，请将文件名加入脚本的发布清单。
+
+</details>
+
 [回到千禧年的客厅 →](https://movom.cfd/)
