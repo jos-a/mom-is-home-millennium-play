@@ -8,7 +8,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>妈！你怎么回来了 · 千禧年暑假</title><meta name="description" content="回到千禧年的暑假，趁妈妈回家前看动画、藏零食、赶作业。打开就能玩。">
 <meta property="og:image" content="https://movom.cfd/cover.jpg">
 <link rel="preload" href="./cover.jpg" as="image">
-<link rel="preload" href="./game.js?v=c4c86d91a568" as="script">
+<link rel="preload" href="./game.js?v=092fa5eb6209" as="script">
 <style>
 #title{background-image:url(./cover.jpg)}
 .loading #menu nav,.loading #tools{display:none}
@@ -126,7 +126,7 @@ article.withControls{width:min(94vw,560px)}
 #spotlight{position:absolute;transform:translate(-50%,-50%);border:3px solid #ffda69;border-radius:10px;box-shadow:0 0 0 180vmax #0514109e,0 0 22px 5px #ffb629b0;pointer-events:none}
 .practice #cross{width:10px;height:10px;box-shadow:0 0 0 2px #15281f,0 0 0 9px #fffbda44}
 .practice #cross.ready{background:#ffe16e;box-shadow:0 0 0 2px #193e2a,0 0 0 11px #ffc23380}
-.practice #touch button:not(#stop),.practice #pad,.practice .track{display:none}
+.practice .track{display:none}
 .practice #stepTitle{margin-top:.25em}
 #skipTutorial{position:absolute;right:3%;top:4%;border:1px solid #ffe091;background:#142e29f2;border-radius:24px;color:#ffe09a;font-size:14px;min-height:42px;padding:.45em 1em;box-shadow:0 2px 8px #141e2044}
 #skipTutorial kbd{display:inline-block;margin-right:.65em;border-radius:5px;background:#ffdb80;color:#37241c;padding:.18em .48em;font:bold 14px system-ui;box-shadow:0 2px 0 #bf8a42}
@@ -156,8 +156,7 @@ article.withControls{width:min(94vw,560px)}
 }
 @media(orientation:portrait){
  .touch .learning #coach{bottom:max(175px,26%);width:91vw;padding:.65em .9em;font-size:14px}
- .touch .learning.practice #coach{bottom:18%}
- .touch .learning #clock{top:calc(4% + 48px);left:auto;transform:none;right:3%;max-width:38vw}
+
  .touch .learning #tip{top:calc(50% - 56px)}
 }
 @media(orientation:portrait) and (max-height:670px){
@@ -166,6 +165,16 @@ article.withControls{width:min(94vw,560px)}
  .touch .learning #pad:not(.active){bottom:123px}
  .touch .learning #coach .track{margin:.3em 0}
 }
+#entering{display:grid;position:absolute;inset:0;place-items:center;z-index:7;background:#102d28ed;color:#ffe399;letter-spacing:.1em}
+#layer{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#layer,article,article *{touch-action:pan-y}
+#layer article{max-width:100%;min-width:0}
+.touch article.withControls{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);min-height:0}
+.touch article.withControls p{overflow-y:auto;overscroll-behavior:contain;margin-block:6px}
+.touch article.withControls footer{margin-top:6px}
+@media(max-height:480px){.touch article.withControls p{font-size:13px}.touch article.withControls .mobile{gap:6px;padding:8px}}
+@media(hover:none){button:hover,button:active{transform:none}}
+@media(max-height:480px){.touch #menu nav button:not(.gold){min-height:36px}}
 </style>
 </head>
 <body>
@@ -191,7 +200,7 @@ article.withControls{width:min(94vw,560px)}
 </div></div>
 <div id="title"><div id="menu"><div class="tag">千 禧 年　 /　 暑 假</div><h1><em>妈！</em>你怎么回来了</h1><div id="load" role="status"><span>0%</span>正在布置客厅…<i><b></b></i></div><nav><button class="gold" id="play">开始游戏 <span>▶</span></button><button id="roam">自由逛家</button><button id="levels">选关本</button><button id="detect">妈妈模式</button><button id="how">怎么玩</button><button id="demo">演示模式</button></nav></div><div id="foot">夏日存档　✳　八月的第一个星期一</div></div>
 <div id="tools"><button id="settings">设置</button><button id="sound">声音 开</button><button id="full">全屏</button><button id="pause" hidden>暂停</button></div>
-<div id="layer" hidden><article></article></div><div id="subtitle"></div>
+<div id="entering" role="status" hidden>正在布置客厅…</div><div id="layer" hidden><article></article></div><div id="subtitle"></div>
 <script>
 const assets={cover:'./cover.jpg',fan:'./fan.mp4'};
 (async()=>{
@@ -210,11 +219,14 @@ const assets={cover:'./cover.jpg',fan:'./fan.mp4'};
    }
    if(n!==total)throw Error('资源包不完整');
    await Promise.all(Object.entries(parts).map(([k,[offset,size,mime]])=>new Promise((ok,fail)=>{
+     if(mime.startsWith('model/') || mime.startsWith('audio/')){
+       assets[k]=data.buffer.slice(offset,offset+size);ok();return
+     }
      const f=new FileReader(); f.onload=()=>{assets[k]=f.result;ok()}; f.onerror=fail;
      f.readAsDataURL(new Blob([data.subarray(offset,offset+size)],{type:mime}));
    })));
    await new Promise((ok,fail)=>{
-     const s=document.createElement('script');s.src='./game.js?v=c4c86d91a568';s.onload=ok;s.onerror=fail;document.body.append(s)
+     const s=document.createElement('script');s.src='./game.js?v=092fa5eb6209';s.onload=ok;s.onerror=fail;document.body.append(s)
    });
    if(!q('#play').onclick)throw Error('游戏加载失败');
    q('#load').remove(); document.documentElement.classList.remove('loading');
