@@ -8,37 +8,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>妈！你怎么回来了 · 千禧年暑假</title><meta name="description" content="回到千禧年的暑假，趁妈妈回家前看动画、藏零食、赶作业。打开就能玩。">
 <meta property="og:image" content="https://movom.cfd/cover.jpg">
 <link rel="preload" href="./cover.jpg" as="image">
-<link rel="preload" href="./game.js?v=b1c2432c1372" as="script">
+<link rel="preload" href="./game.js?v=9ce046c98690" as="script">
 <style>
 #title{background-image:url(./cover.jpg)}
-.loading #menu nav,.loading #tools,#touch{display:none}
+.loading #menu nav,.loading #tools{display:none}
 #load{width:min(76vw,260px);padding:14px 18px;border-radius:12px;border:1px solid #ffecb555;background:#102e29eb;font-size:14px}
 #load span{float:right;font:700 14px monospace;color:#ffe294}
 #load i{display:block;background:#fff3;border-radius:4px;height:5px;overflow:hidden;margin-top:12px}
 #load b{display:block;height:100%;width:0;background:#ffd05b;transition:width .16s}
 #load button{display:block;margin-top:12px;width:100%}
-@media(pointer:coarse){
-#hud:not([hidden]) #cross:not([hidden])~#touch{display:block}
-#touch>*{position:fixed;pointer-events:auto;touch-action:none;-webkit-touch-callout:none;box-shadow:none;font-size:14px}
-#pad,#touch button{border-radius:50%;border:1px solid #fff8;background:#102d29a8;color:#fff7e1;display:grid;place-items:center}
-#pad{bottom:7%;left:max(5%,env(safe-area-inset-left));width:clamp(88px,25vh,136px);aspect-ratio:1;background:radial-gradient(circle,#ffffff30,#0f241e7a);border-width:2px}
-#pad i{width:44%;height:44%;background:#fff2cdad;border:2px solid #fffb;border-radius:50%;box-shadow:0 2px 5px #0004;pointer-events:none}
-#touch button{width:54px;height:54px;padding:0;right:max(5%,env(safe-area-inset-right));bottom:7%;font-weight:700}
-#touch #use{background:#ffda7bec;color:#39250f;width:64px;height:64px}
-#touch #jump{margin-right:76px}
-#touch #alt,#touch #nextTV{margin-bottom:76px}
-#touch #prevTV{margin-bottom:76px;margin-right:66px}
-#touch #prevTV,#touch #nextTV{width:49px;height:49px;color:#ffdb84}
-#tip[data-remote="true"] small{display:none}
-#hud:has(#tip[data-remote="true"]) #guide:not(:empty){font-size:0}
-#hud:has(#tip[data-remote="true"]) #guide:not(:empty):after{content:"瞄准茶几或电视柜，点互动放下";font-size:12px;padding:5px 8px;display:block}
-#touch #stop{top:4%;width:38px;height:38px}
-#notice,#guide,#subtitle{white-space:normal;max-width:50vw;text-align:center;font-size:13px}
-#tip{font-size:12px}
-#tasks{font-size:11px}
-@media(orientation:portrait){#touch #stop{top:2%}#pad{width:94px}#clock{top:10%}#notice,#guide,#subtitle{bottom:26%;max-width:87vw}#subtitle{bottom:19%}}
-@media(max-height:375px){#menu{font-size:12px}#menu h1{font-size:7vh}#menu nav{gap:4px}#tasks{font-size:10px}}
-}
 </style>
 
 <style>
@@ -83,11 +61,65 @@ article small{color:#aa492c;letter-spacing:.13em;font-weight:900}h2{font:900 cla
 body:has(#hud:not([hidden])):has(#cross:not([hidden])) #tools{display:none}
 #danger{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,rgba(175,8,0,.09) 62%,rgba(205,18,3,.54) 88%,rgba(201,12,4,.9) 110%);box-shadow:inset 0 0 6vw #fd270c70}
 #ache{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#63894221 69%,#39532194 100%);box-shadow:inset 0 0 8vw #87953750}.acheText{border-top:1px solid #ffffff44;color:#dcffa0;padding-top:.35em;margin-top:.35em;font-weight:750}
+/* 操作说明 */
+article.withControls{width:min(94vw,560px)}
+.controls{display:grid;align-items:center;gap:16px;background:#193e39;color:#fffae7;border:1px solid #31554b;box-shadow:inset 0 2px 6px #001b1459,0 2px #fff9ea;border-radius:12px;margin:16px 0 4px;padding:18px 16px;font-size:14px;font-weight:700;line-height:1.3;white-space:normal}
+.controls:first-child{margin:0 0 16px}
+.keyboard{grid-template-columns:auto 1fr}
+.movement{display:grid;justify-items:center;gap:10px;border-right:1px solid #ffe9ad42;padding:0 17px 0 3px;color:#ffda7c}
+.wasd{display:grid;grid-template-columns:repeat(3,1fr);gap:7px 5px}
+.wasd kbd:first-child{grid-column:2}.wasd kbd:nth-child(2){grid-column:1}
+.controls kbd,#oilHint kbd{display:inline-grid;place-items:center;min-width:30px;height:28px;margin:0;padding:0 5px 1px;border:1px solid #fffbdf;border-radius:6px;color:#213d36;font:800 15px/1 ui-monospace,monospace;background:linear-gradient(#fffcea,#eadfbe);box-shadow:0 3px #b39f7e,0 5px 2px #081e1c91}
+.controls .primaryKey,#oilHint kbd{background:#ffcf5d;border-color:#ffe8a7;box-shadow:0 3px #ba702d,0 5px 2px #081e1c91}
+.bindings,.mobile{display:grid;grid-template-columns:1fr 1fr;gap:11px 8px}
+.bindings>span{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.bindings kbd+kbd{margin-left:-4px}
+.mouseIcon{display:block;position:relative;width:20px;height:28px;margin:0 5px;border-radius:11px;border:2px solid #ffedbf}
+.mouseIcon:after{content:"";position:absolute;left:7px;top:3px;width:2px;height:7px;background:#ffedbf}
+.mobile b{color:#ffda7c}.mobile{font-size:13px;margin-top:10px;padding:13px}
+#oilHint{position:absolute;right:3%;bottom:6%;background:#342613e8;border:1px solid #ffcf6c88;border-radius:10px;color:#fff1cf;padding:8px 13px 10px;display:flex;gap:9px;align-items:center;font-size:14px}
+#oilHint kbd{min-width:24px;height:22px;text-shadow:none}
+@media(max-width:535px){.keyboard{gap:9px;padding:14px 9px;font-size:12px}.movement{padding:0 9px 0 0}.bindings{gap:8px 5px}.bindings>span{gap:5px}.controls kbd{min-width:23px;height:23px;font-size:12px;padding:0 3px}.mobile{grid-template-columns:1fr}}
+@media(max-width:360px){.keyboard{grid-template-columns:1fr}.movement{border:0}.bindings{margin:auto;column-gap:18px}}
+@media(max-height:480px){article.withControls{padding:12px 18px}article.withControls h2{font-size:23px;margin:.16em 0}article.withControls p{margin:6px 0;line-height:1.5}article.withControls button{padding:.52em .8em}.controls{margin:8px 0;padding:10px 12px}.controls:first-child{margin-bottom:6px}#layer{padding:6px}}
+/* 按照手指首次落点显示移动轮盘。摇杆只负责绘制，触点由画布捕获。 */
+#touch{display:none}
+.touch #cross:not([hidden])~#touch{display:block}
+#touch>*{position:fixed;touch-action:none;-webkit-touch-callout:none;box-shadow:none;font-size:14px}
+#pad,#touch button{border-radius:50%;border:1px solid #fff8;background:#102d29a8;color:#fff7e1;display:grid;place-items:center}
+#pad{pointer-events:none;bottom:7%;left:max(5%,env(safe-area-inset-left));width:clamp(90px,27vh,136px);aspect-ratio:1;background:radial-gradient(circle,#ffffff30,#0f241e7a);border-width:2px;opacity:.64}
+#pad.active{left:var(--x);top:var(--y);bottom:auto;transform:translate(-50%,-50%);opacity:1}
+#pad i{width:42%;aspect-ratio:1;background:#fff2cdad;border:2px solid #fffb;border-radius:50%;box-shadow:0 2px 5px #0004;pointer-events:none}
+#touch button{width:54px;height:54px;padding:0;right:max(5%,env(safe-area-inset-right));bottom:max(7%,env(safe-area-inset-bottom));font-weight:700;transform:none}
+#touch button:active{background:#397367}
+#touch #use{background:#ffda7bec;color:#39250f;width:64px;height:64px}
+#touch #jump{margin-right:76px}
+#touch #alt,#touch #nextTV,#touch #lick,#touch #prevTV{margin-bottom:76px}
+#touch #prevTV,#touch #lick{margin-right:76px}
+#touch #prevTV,#touch #nextTV{color:#ffdb84}
+#touch #lick{background:#923d1ee8;color:#ffedaf;border:2px solid #ffe098}
+#touch #stop{top:4%;bottom:auto;width:38px;height:38px}
+.touch #notice,.touch #guide,.touch #subtitle{white-space:normal;max-width:48vw;text-align:center;font-size:13px}
+.touch #tip{font-size:12px;touch-action:none;pointer-events:none}
+.touch #tasks{font-size:11px}
+@media(orientation:portrait){#touch #stop{top:2%}#pad{width:94px}.touch #clock{top:10%}.touch #notice,.touch #guide,.touch #subtitle{bottom:29%;max-width:87vw}.touch #guide{bottom:24%}.touch #subtitle{bottom:19%}}
+@media(max-height:375px){.touch #menu{font-size:12px}.touch #menu h1{font-size:7vh}.touch #menu nav{gap:4px}.touch #tasks{font-size:10px}}
 </style>
 </head>
 <body>
 <input id="tape" hidden type="file" accept="video/*"><canvas id="world"></canvas><div id="vignette"></div>
-<div id="hud" hidden><div id="ache"></div><div id="danger"></div><div id="tasks"></div><div id="clock"></div><div id="notice"></div><div id="cross" hidden></div><div id="guide"></div><button type="button" id="tip"></button><div id="touch"><div id="pad"><i></i></div><button id="use" data-key="f">互动</button><button id="jump" data-key=" ">跳跃</button><button id="alt" hidden></button><button id="prevTV" data-key="q" hidden>上台</button><button id="nextTV" data-key="e" hidden>下台</button><button id="stop" aria-label="暂停" data-key="Escape">Ⅱ</button></div></div>
+<div id="hud" hidden><div id="ache"></div><div id="danger"></div><div id="tasks"></div><div id="clock"></div><div id="notice"></div><div id="cross" hidden></div><div id="guide"></div><button type="button" id="tip"></button>
+<div id="oilHint" hidden>手上有油 <kbd>L</kbd> 嗦手</div>
+<div id="touch">
+  <div id="pad" aria-hidden="true"><i></i></div>
+  <button id="use" data-key="f">互动</button>
+  <button id="jump" data-key="jump">跳跃</button>
+  <button id="lick" data-key="l" hidden>嗦手</button>
+  <button id="alt" hidden></button>
+  <button id="prevTV" data-key="q" hidden>上台</button>
+  <button id="nextTV" data-key="e" hidden>下台</button>
+  <button id="stop" aria-label="暂停" data-key="pause">Ⅱ</button>
+</div></div>
 <div id="title"><div id="menu"><div class="tag">千 禧 年　 /　 暑 假</div><h1><em>妈！</em>你怎么回来了</h1><div id="load" role="status"><span>0%</span>正在布置客厅…<i><b></b></i></div><nav><button class="gold" id="play">开始游戏 <span>▶</span></button><button id="roam" style="grid-column:1/3">自由逛家　·　无倒计时</button><button id="levels">选关本</button><button id="detect">妈妈模式</button><button id="how">怎么玩</button><button id="demo">演示模式</button></nav></div><div id="foot">夏日存档　✳　八月的第一个星期一</div></div>
 <div id="tools"><button id="settings">设置</button><button id="sound">声音 开</button><button id="full">全屏</button><button id="pause" hidden>暂停</button></div>
 <div id="layer" hidden><article></article></div><div id="subtitle"></div>
@@ -113,7 +145,7 @@ const assets={cover:'./cover.jpg',fan:'./fan.mp4'};
      f.readAsDataURL(new Blob([data.subarray(offset,offset+size)],{type:mime}));
    })));
    await new Promise((ok,fail)=>{
-     const s=document.createElement('script');s.src='./game.js?v=b1c2432c1372';s.onload=ok;s.onerror=fail;document.body.append(s)
+     const s=document.createElement('script');s.src='./game.js?v=9ce046c98690';s.onload=ok;s.onerror=fail;document.body.append(s)
    });
    if(!q('#play').onclick)throw Error('游戏加载失败');
    q('#load').remove(); document.documentElement.classList.remove('loading');
@@ -122,42 +154,5 @@ const assets={cover:'./cover.jpg',fan:'./fan.mp4'};
    q('#load').innerHTML='客厅加载失败，请检查网络。<button class="gold" onclick="location.reload()">重新加载</button>';
    return
  }
- if(!matchMedia('(pointer:coarse)').matches)return;
- const key=(k,on)=>window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{key:k,code:k===' '?'Space':k==='Escape'?k:'Key'+k.toUpperCase(),cancelable:true}));
- const pad=q('#pad'),stick=q('#pad i'),held=new Set();
- let id=null;
- function move(e){
-   if(e.pointerId!==id)return;
-   const b=pad.getBoundingClientRect(),x=2*(e.clientX-b.left)/b.width-1,y=2*(e.clientY-b.top)/b.height-1,r=Math.hypot(x,y);
-   const scale=b.width*.29/Math.max(1,r);
-   stick.style.transform='translate('+x*scale+'px,'+y*scale+'px)';
-   for(const [k,v] of Object.entries({w:-y,s:y,a:-x,d:x})){
-     const on=v>Math.max(.19,r*.38);
-     if(held.has(k)!==on){if(on)held.add(k);else held.delete(k);key(k,on)}
-   }
- }
- function reset(){
-   id=null;stick.style.transform='';for(const k of held)key(k,false);held.clear();
- }
- pad.onpointerdown=e=>{if(id!==null)return;id=e.pointerId;pad.setPointerCapture(id);move(e)};
- pad.onpointermove=move;
- pad.onlostpointercapture=pad.onpointerup=pad.onpointercancel=e=>{if(e.pointerId===id)reset()};
- addEventListener('blur',reset);
- for(const button of q('#touch').querySelectorAll('button'))button.onpointerdown=e=>{
-   e.preventDefault();const k=button.dataset.key;key(k,true);key(k,false)
- };
- const alt=q('#alt');
- new MutationObserver(()=>{
-   const hide=q('#tip').dataset.remote!=='true';
-   q('#prevTV').hidden=q('#nextTV').hidden=hide;
- }).observe(q('#tip'),{attributes:true,attributeFilter:['data-remote']});
- new MutationObserver(()=>{
-   const extra=q('#tip small')?.textContent||'';
-   alt.hidden=!extra||extra.startsWith('Q');alt.textContent=extra.slice(2);alt.dataset.key=extra[0]?.toLowerCase()||'';
- }).observe(q('#tip'),{childList:true});
- new MutationObserver(()=>{
-   const n=q('#notice');if(n.textContent.startsWith('WASD'))n.textContent='左手移动，右手滑动转头，瞄准后点互动';
- }).observe(q('#notice'),{childList:true});
- q('#foot').textContent='建议横屏　·　左手移动，右手滑动转头';
 })();
 </script></body></html>
